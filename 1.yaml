@@ -1,0 +1,107 @@
+mixed-port: 7890
+allow-lan: true
+bind-address: '*'
+mode: rule
+log-level: info
+external-controller: '127.0.0.1:9090'
+dns:
+    enable: false
+    ipv6: false
+    default-nameserver: [223.5.5.5, 119.29.29.29]
+    enhanced-mode: fake-ip
+    fake-ip-range: 198.18.0.1/16
+    use-hosts: true
+    nameserver: ['https://doh.pub/dns-query', 'https://dns.aålidns.com/dns-query']
+    fallback: ['https://doh.dns.sb/dns-query', 'https://dns.cloudflare.com/dns-query', 'https://dns.twnic.tw/dns-query', 'tls://8.8.4.4:853']
+    fallback-filter: { geoip: true, ipcidr: [240.0.0.0/4, 0.0.0.0/32] }
+proxies:
+  - {name: sv1, server:  sy.ytmwgkuyga.xyz, port: 32661, type: socks5, udp: true}
+  - {name: sv2, server:  ll.ytmwgkuyga.xyz, port: 32661, type: socks5, udp: true}
+  - {name: sv3, server:  lg.ytmwgkuyga.xyz, port: 32661, type: socks5, udp: true}
+
+proxy-groups:
+    - { name: 节点选择, type: select, proxies: [延迟最低,sv1,sv2,sv3] }
+    - { name: 延迟最低, type: url-test, proxies: [sv1,sv2,sv3], url: 'http://www.gstatic.com/generate_204', interval: 21600 }
+rules:
+- DOMAIN-SUFFIX,ip-api.com,DIRECT
+- DOMAIN-SUFFIX,ipip.net,DIRECT
+- DOMAIN-SUFFIX,ip138.com,DIRECT
+- DOMAIN-SUFFIX,stripe.com,DIRECT
+- DOMAIN-SUFFIX,payssion.com,DIRECT
+- DOMAIN-SUFFIX,alipay.com,DIRECT
+- DOMAIN-SUFFIX,alipayplus.com,DIRECT
+- DOMAIN-SUFFIX,alidns.com,DIRECT
+- DOMAIN-SUFFIX,airwallex.com,DIRECT
+- DOMAIN-SUFFIX,wooshapy.com,DIRECT
+- DOMAIN-KEYWORD,google,节点选择
+- DOMAIN-SUFFIX,ggpht.com,节点选择
+- DOMAIN-SUFFIX,gmail.com,节点选择
+- DOMAIN-SUFFIX,gvt2.com,节点选择
+- DOMAIN-SUFFIX,gvt3.com,节点选择
+- DOMAIN-SUFFIX,chrome.com,节点选择
+- DOMAIN-SUFFIX,wikipedia.org,节点选择
+- DOMAIN-SUFFIX,wikimedia.org,节点选择
+- DOMAIN-SUFFIX,appspot.com,节点选择
+- DOMAIN-SUFFIX,android.com,节点选择
+- DOMAIN-SUFFIX,github.com,节点选择
+- DOMAIN-SUFFIX,gitbook.com,节点选择
+- DOMAIN-SUFFIX,kaggle.com,节点选择
+- DOMAIN-SUFFIX,arxiv.org,节点选择
+- DOMAIN-SUFFIX,wiktionary.org,节点选择
+- DOMAIN-SUFFIX,blogger.com,节点选择
+- DOMAIN-KEYWORD,google,节点选择
+- DOMAIN-KEYWORD,youtube,节点选择
+- DOMAIN-SUFFIX,ggpht.com,节点选择
+- DOMAIN-SUFFIX,gmail.com,节点选择
+- DOMAIN-SUFFIX,gvt2.com,节点选择
+- DOMAIN-SUFFIX,gvt3.com,节点选择
+- DOMAIN-SUFFIX,chrome.com,节点选择
+- DOMAIN-SUFFIX,wikipedia.org,节点选择
+- DOMAIN-SUFFIX,wikimedia.org,节点选择
+- DOMAIN-SUFFIX,appspot.com,节点选择
+- DOMAIN-SUFFIX,android.com,节点选择
+- DOMAIN-SUFFIX,github.com,节点选择
+- DOMAIN-SUFFIX,gitbook.com,节点选择
+- DOMAIN-SUFFIX,kaggle.com,节点选择
+- DOMAIN-SUFFIX,arxiv.org,节点选择
+- DOMAIN-SUFFIX,wiktionary.org,节点选择
+- DOMAIN-SUFFIX,blogger.com,节点选择
+- DOMAIN-SUFFIX,youtu.be,节点选择
+- DOMAIN-SUFFIX,ytimg.com,节点选择
+- DOMAIN-SUFFIX,instagram.com,节点选择
+- DOMAIN-SUFFIX,twitter.com,节点选择
+- DOMAIN-SUFFIX,t.co,节点选择
+- DOMAIN-SUFFIX,facebook.com,节点选择
+- DOMAIN-SUFFIX,telegram.org,节点选择
+- DOMAIN-SUFFIX,whatsapp.com,节点选择
+- DOMAIN-SUFFIX,whatsapp.net,节点选择
+- DOMAIN-SUFFIX,linkedin.com,节点选择
+- DOMAIN-SUFFIX,licdn.com,节点选择
+- DOMAIN-SUFFIX,trkn.us,节点选择
+- DOMAIN-SUFFIX,cedexis.com,节点选择
+- DOMAIN-SUFFIX,openai.com,节点选择
+- DOMAIN-SUFFIX,auth0.com,节点选择
+- DOMAIN-SUFFIX,featuregates.org,节点选择
+- DOMAIN-SUFFIX,statsigapi.net,节点选择
+- DOMAIN-SUFFIX,intercom.io,节点选择
+- DOMAIN-SUFFIX,intercomcdn.com,节点选择
+- DOMAIN-SUFFIX,sentry.io,节点选择
+- DOMAIN-SUFFIX,sentry.dev,节点选择
+- DOMAIN-SUFFIX,ai.com,节点选择
+- DOMAIN-SUFFIX,claude.ai,节点选择
+- DOMAIN-SUFFIX,bing.com,节点选择
+- DOMAIN-SUFFIX,microsoftonline.com,节点选择
+- DOMAIN-SUFFIX,live.com,节点选择
+- DOMAIN-SUFFIX,msecnd.net,节点选择
+- DOMAIN-SUFFIX,msn.com,节点选择
+- DOMAIN-SUFFIX,bingapis.com,节点选择
+- DOMAIN-SUFFIX,bing.net,节点选择
+- DOMAIN-SUFFIX,windows.com,节点选择
+- DOMAIN-SUFFIX,microsoft.com,节点选择
+- DOMAIN-SUFFIX,linkedin.com,节点选择
+- DOMAIN-SUFFIX,licdn.com,节点选择
+- DOMAIN-SUFFIX,trkn.us,节点选择
+- DOMAIN-SUFFIX,cedexis.com,节点选择
+- DOMAIN-KEYWORD,taobao.com,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH, 节点选择
